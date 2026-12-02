@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "When triangle areas determine the metric of a four-dimensional Regge complex"
+abstract: "Unrefereed research candidate. For a finite simplicial complex whose maximal simplices all have dimension at least four, the labelled triangle-area map has generic degree 64^s 2^c, where s counts isolated four-simplices and c the other components of the graph joining maximal simplices that share an edge. Two four-simplices sharing one edge are generically determined by their triangle areas up to the global sign."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-02"
+doi: "10.5281/zenodo.24748164"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24748164"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24748163"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/regge-triangle-areas-unique-metric"
+url: "https://evidencepress.org/releases/regge-triangle-areas-unique-metric/"
+license: CC0-1.0
+keywords:
+  - Regge calculus
+  - area Regge calculus
+  - spin foams
+  - triangle areas
+  - generic global rigidity
+preferred-citation:
+  type: article
+  title: "When triangle areas determine the metric of a four-dimensional Regge complex"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24748164"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

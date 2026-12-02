@@ -1,0 +1,36 @@
+ok   64 distinct equi-area points (52 real, 12 imaginary)
+ok   H = (3,...,3) at all 64 points
+ok   DH nonsingular at all 64 points (Lemma 2.5)
+ok   one base: all ten equations hold
+ok   one base: base coordinates (6, 1, 1, 1, 1, -2)/9
+ok   one base: every base coordinate nonzero
+ok   one base: orbit size 12 (found 12)
+ok   one base: orbit lies in the fibre
+ok   one apex: all ten equations hold
+ok   one apex: base coordinates (-2, 1, 1, 1, 1, -2)/9
+ok   one apex: every base coordinate nonzero
+ok   one apex: orbit size 8 (found 8)
+ok   one apex: orbit lies in the fibre
+ok   two base: all ten equations hold
+ok   two base: base coordinates (6, 1, 1, 1, 1, 6)/9
+ok   two base: every base coordinate nonzero
+ok   two base: orbit size 6 (found 6)
+ok   two base: orbit lies in the fibre
+ok   mixed: all ten equations hold
+ok   mixed: base coordinates (3, 2, -1, -1, 2, -1)/9
+ok   mixed: every base coordinate nonzero
+ok   mixed: orbit size 24 (found 24)
+ok   mixed: orbit lies in the fibre
+ok   cycle: all ten equations hold
+ok   cycle: base coordinates (-2, -3, -3, -7, -3, -2)/25
+ok   cycle: every base coordinate nonzero
+ok   cycle: orbit size 12 (found 12)
+ok   cycle: orbit lies in the fibre
+ok   five orbits plus the points +-1 exhaust all 64 points
+ok   176 pairs agree on a whole tetrahedron (found 176)
+ok   1,072 pairs agree on one designated edge (found 1072)
+ok   q = 3/2: triangles at edge 04 have H = 15/4, others 3
+ok   q = 3/2: Gram matrix positive definite (leading minors [Fraction(1, 1), Fraction(3, 4), Fraction(1, 2), Fraction(21, 64)])
+ok   q = 5/2: triangles at edge 04 have H = 15/4, others 3
+ok   q = 5/2: Gram matrix positive definite (leading minors [Fraction(1, 1), Fraction(3, 4), Fraction(1, 2), Fraction(5, 64)])
+certificate: ALL CHECKS PASSED

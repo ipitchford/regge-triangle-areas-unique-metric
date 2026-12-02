@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[hidelinks,pdftitle={When triangle areas determine the metric of a four-dimensional Regge complex},pdfauthor={Anonymous}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\B}{\mathcal B}
+\setlength{\emergencystretch}{2em}
+\title{When triangle areas determine the metric of a four-dimensional Regge complex}
+\author{Anonymous}
+\date{DOI 10.5281/zenodo.24748164}
+\begin{document}
+\maketitle
+\begin{abstract}
+In four-dimensional Regge calculus a geometry is specified by the squared lengths of the edges of a triangulation; area-based formulations, motivated by spin foams, use the areas of the triangles instead. A single four-simplex has ten edges and ten triangles, yet Gaifullin showed that its ten triangle areas generically fix the ten squared edge lengths only up to 64 complex possibilities. We ask what remains of this ambiguity when simplices are glued and neighbours must agree on their common edges. For a finite simplicial complex whose maximal simplices all have dimension at least four, join two maximal simplices when they share an edge. If the resulting graph has $s$ components consisting of a single four-simplex and $c$ other components, then the labelled triangle-area map has generic degree $64^{s}2^{c}$. On every other component the only alternative to the true assignment is its global negative, and comparison on a single shared edge already excludes all other local choices. Consequently, on a complex with at least two maximal simplices that are all connected through shared edges, generic area data that come from a Euclidean edge assignment (or from a Lorentzian one, with a fixed sign convention) determine that assignment uniquely. The proof combines Gaifullin's analysis of the equi-area fibre with an exact first-order computation: for each alternative branch of a simplex, perturbing a suitable edge private to that simplex moves the branch on every shared edge. We also give an algebraic reconstruction of each edge as a quadratic greatest common divisor, an explicit formula for the four-to-two Pachner move, a pointwise matching tolerance, and an exactly glued pair of Euclidean simplices with two metrics showing that the genericity hypothesis cannot be dropped. Exact certificates and a homotopy-continuation check at random points accompany the paper.
+\end{abstract}
+
+\section{Introduction}
+This section states the problem, explains why it matters for discrete gravity, summarises what was known and what is new, and gives a roadmap.
+
+\paragraph{The problem.} Regge calculus describes a curved four-dimensional geometry by a triangulation into flat four-simplices; the geometry is fixed by the squared lengths of the edges, and neighbouring simplices fit together because they share edges. Several approaches to quantum gravity work instead with the \emph{areas} of the triangles. In spin foams, representation labels on triangles are quantised areas, and area Regge calculus and effective spin foam models take areas as the basic variables \cite{ADH,ESF}. A four-simplex has ten edges and ten triangles, so one might hope the areas determine the lengths. They do not, in general: Barrett, Ro\v{c}ek and Williams reported an example, due to Tuckey, of two different four-simplices with identical triangle areas, obtained by moving one squared edge length across a right-angle configuration, and an example of two simplices sharing a tetrahedron whose areas agree but which induce different shapes on that tetrahedron \cite{BRW}. The question studied here is whether these ambiguities survive once a whole triangulation is considered and every simplex must describe the same edge lengths as its neighbours.
+
+\paragraph{What was known.} Gaifullin proved that the ten triangle areas of a four-simplex determine its squared edge lengths generically up to exactly 64 complex solutions, and that for simplices of dimension at least five the triangle areas determine the squared edge lengths up to a global sign \cite{Gaif}. Asante and Brysiewicz computed the 64 solutions numerically by homotopy continuation, found numerically that their monodromy group is the wreath product $\mathbb Z_2\wr S_{32}$, and proposed solving each simplex separately and then matching the local solutions on shared edges \cite{AB}. For two regular four-simplices glued along a tetrahedron they found 176 matched solutions, and they remarked that on large triangulations with generic areas the matching conditions leave ``limited or no'' solutions \cite[Sec.~VI and Remark~11]{AB}. Asante, Dittrich and Haggard identified the non-metric area configurations and their effect on the dynamics \cite{ADH}. The related algebraic matroid of face volumes of a simplex was studied in \cite{ABH}. What was missing is the count for generic area data that \emph{do} come from some edge assignment of a glued complex: Asante and Brysiewicz's remark concerns arbitrary area data, for which the overdetermined system usually has no solution at all.
+
+\paragraph{What is new.} Theorem~\ref{global} answers this count exactly. Two four-simplices that share even a single edge have only two generic edge assignments compatible with their areas, $x$ and $-x$; an arbitrary finite complex of the stated kind has generic degree $64^{s}2^{c}$. Since $x\mapsto-x$ reverses the metric signature, a Euclidean (or fixed-signature Lorentzian) assignment, when one exists, is unique. The new ingredient is Lemma~\ref{sep}: for each alternative branch of a simplex there is an edge belonging to that simplex alone whose perturbation moves the branch on every shared edge, already at first order. (No single private edge works for all branches at once: changing a private squared length from $1+t$ to $3-t$ preserves all areas and leaves every shared edge fixed.) In the language of rigidity theory this is a generic global rigidity statement for area measurements, analogous to generic global rigidity of bar frameworks \cite{GHT}, with the global sign as the only residual symmetry. As by-products we obtain an algebraic reconstruction (Corollary~\ref{gcd}), which also shows that the matching algorithm of \cite{AB} returns exactly one sign pair on generic compatible data; a second proof of Gaifullin's degree-two theorem in dimensions five and higher, deduced from the four-dimensional pair theorem, which in dimension five needs only 18 of the 20 areas (Remark~\ref{gaif5}); a formula for the four-to-two Pachner move; and an exactly glued Euclidean pair with two metrics, which shows that some genericity hypothesis is necessary.
+
+\paragraph{Roadmap.} Section~\ref{sec:setup} fixes notation and states the main theorem. Section~\ref{sec:single} collects the single-simplex input from Gaifullin and proves the separation lemma. Section~\ref{sec:proof} proves the main theorem, and Section~\ref{sec:higher} discusses higher dimensions. Section~\ref{sec:recon} gives the algebraic reconstruction, Section~\ref{sec:pachner} the Pachner-move application, and Section~\ref{sec:exc} the stability estimate and the exceptional data. Section~\ref{sec:scope} interprets the result for discrete gravity and states its limits, and Section~\ref{sec:comp} describes the accompanying computations.
+
+\section{Setting and main result}\label{sec:setup}
+This section defines the area map of a complex, the graph that controls the answer, and the notion of generic compatible data, and then states the main theorem.
+
+Let $K$ be a finite abstract simplicial complex in which every maximal simplex has dimension at least four. (Distinct maximal simplices intersect in a common face, possibly empty.) Write $E$ and $F$ for its sets of edges and triangles. Each edge $e$ carries a variable $x_e$, the signed squared length of that edge. We work over $\C$, where the $x_e$ are independent coordinates on the edge space $\C^{E}$. For a triangle $t$ whose edges carry $a,b,c$ put
+\begin{equation}
+ H_t(x)=2(ab+bc+ca)-a^2-b^2-c^2 . \label{heron}
+\end{equation}
+For a Euclidean triangle $H_t=16A_t^2$, where $A_t$ is the area (Heron's formula). For an indefinite metric $H_t$ is 16 times the signed squared area given by the Gram determinant. Gaifullin's $S_{ijk}$ is our $H/16$ \cite{Gaif}. The \emph{area map} of $K$ is $H_K=(H_t)_{t\in F}:\C^{E}\to\C^{F}$, and $Y_K$ denotes the Zariski closure of its image. Points of the image are \emph{compatible} area data: they come from some edge assignment. We say that a statement holds for \emph{generic compatible data} if it holds at every point of some nonempty Zariski open subset of $Y_K$ that lies in the image. The \emph{generic degree} of $H_K$ is the number of points in the fibre $H_K^{-1}(y)$ for generic compatible $y$; when $H_K$ is generically finite it equals the degree of the extension of rational function fields $\C(Y_K)\subset\C(\C^E)$.
+
+Let $G_K$ be the graph with one vertex for each maximal simplex of $K$, two vertices being joined whenever the two simplices share at least one edge. Distinct components of $G_K$ have disjoint sets of edges and of triangles, so $H_K$ is the product of the area maps of the subcomplexes spanned by the components. On each component, replacing $x$ by $-x$ on all its edges preserves \eqref{heron}.
+
+\begin{theorem}[Generic reconstruction]\label{global}
+Suppose $G_K$ has $s$ components consisting of a single four-simplex and $c$ other components. Then the generic degree of $H_K$ is $64^{s}2^{c}$. More precisely, for generic compatible data with true assignment $x$, every point of the fibre is obtained by choosing, independently, one of the 64 local solutions on each isolated four-simplex and one of $x$, $-x$ on each other component. Moreover, if $L$ and $R$ are maximal simplices sharing an edge $e$, then for generic compatible data of $L\cup R$, and hence for generic compatible data of $K$, the only pairs consisting of an area-preserving assignment on $L$ and one on $R$ that agree on the single edge $e$ are $(x_L,x_R)$ and $(-x_L,-x_R)$.
+\end{theorem}
+
+Table~\ref{tab:examples} illustrates the count for pairs of four-simplices. The four rows with a shared edge all have degree two although they differ in their numbers of edges and triangles. In particular, a connected triangulated four-manifold with at least two four-simplices has $s=0$ and $c=1$, because adjacent simplices share a tetrahedron.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Complex & Edges & Triangles & Generic degree\\
+\midrule
+One four-simplex & 10 & 10 & 64\\
+Two four-simplices meeting only at a vertex & 20 & 20 & 4096\\
+Two sharing exactly one edge & 19 & 20 & 2\\
+Two sharing exactly one triangle & 17 & 19 & 2\\
+Two sharing a tetrahedron & 14 & 16 & 2\\
+\bottomrule
+\end{tabular}
+\caption{Generic degree of the triangle-area map for one or two four-simplices.}\label{tab:examples}
+\end{table}
+
+\paragraph{Real solutions and signature.} In a simplex with reference vertex $0$ the Gram matrix is $G_{ij}=(x_{0i}+x_{0j}-x_{ij})/2$, and replacing $x$ by $-x$ replaces $G$ by $-G$. In a four-simplex, positive definiteness therefore singles out the Euclidean member of the pair $\{x,-x\}$, and prescribing one negative eigenvalue (rather than three) singles out the Lorentzian member. Neutral signature $(2,2)$ is the exception: there $x$ and $-x$ have the same signature and no sign convention separates them. The same holds for neutral signature $(m,m)$ in a simplex of any even dimension $2m$. Any nonempty open set of real edge assignments is Zariski dense in $\C^E$, so the exceptional set of Theorem~\ref{global} meets each real signature sector in a closed set of Lebesgue measure zero. Orientation, time orientation and unlabelled identifications are separate data. Absolute areas with unspecified causal signs pose a different inverse problem, which we do not treat.
+
+\section{The single-simplex input and the separation lemma}\label{sec:single}
+This section recalls what Gaifullin proved about one four-simplex, sets up the 64 local inverse branches near the equi-area point, and proves the key lemma: an edge private to one simplex detects every wrong branch on the shared edges.
+
+For one four-simplex write $H:\C^{10}\to\C^{10}$ for \eqref{heron} on its ten triangles, and $\one$ for unit squared length on every edge, so that $H(\one)=(3,\dots,3)$. Gaifullin's results are quoted with the numbering of the arXiv version \cite{Gaif}.
+\begin{itemize}
+\item The ten values $H_t$ are algebraically independent, so the closure of the image is all of $\C^{10}$ (proof of Theorem~2.1).
+\item The point $(3,\dots,3)$ has exactly 64 preimages, listed below; if $y$ is within $\varepsilon$ of $(3,\dots,3)$, every preimage of $y$ is $O(\sqrt\varepsilon)$-close to one of them (Lemma~2.2).
+\item The differential of $H$ is nonsingular at each of the 64 preimages (Lemma~2.5).
+\item The generic degree of $H$ is 64, and any one squared edge length generates the function field of the edge space over that of the areas (Theorems~1.2 and~2.1; the proof of Theorem~1.2 for $n=4$ shows that the areas together with one squared edge length generate the whole field of rational functions in the edges).
+\end{itemize}
+The 64 preimages form the set $\B$, which has three families. (i) Start from $\one$ and change zero, one or two disjoint edges to $3$; include the negatives of these 26 points. (ii) Choose a Hamiltonian cycle of the complete graph on the five vertices; give its five edges the value $\gamma$ and the five complementary edges $-\gamma$, where $\gamma^2=-3/5$. Because the complementary edges also form a Hamiltonian cycle, the 12 undirected cycles give 12 points, closed under negation. (iii) The simplex is labelled, so permuted points are distinct solutions.
+
+\paragraph{Local branches.} By the first three facts and the holomorphic inverse function theorem there are pairwise disjoint neighbourhoods $U_u$ of the points $u\in\B$ and a neighbourhood $V$ of $(3,\dots,3)$ such that $H$ maps each $U_u\cap H^{-1}(V)$ biholomorphically onto $V$ and $H^{-1}(V)$ is contained in the union of the $U_u$. For $x$ near $\one$ define $f_u(x)$ as the unique preimage of $H(x)$ in $U_u$. Then $f_u$ is holomorphic, $f_u(\one)=u$, $H(f_u(x))=H(x)$, the 64 values $f_u(x)$ are all the preimages of $H(x)$, and
+\begin{equation}
+ Df_u(\one)=DH(u)^{-1}DH(\one). \label{derivative}
+\end{equation}
+Since $H(-y)=H(y)$, uniqueness gives $f_{-u}=-f_u$; in particular $f_{\pm\one}(x)=\pm x$.
+
+Label the vertices $0,1,2,3,4$. Call the tetrahedron $0123$ the \emph{base} and the vertex $4$ the \emph{apex}; edges $i4$ are \emph{apex edges}.
+\begin{lemma}[Shared-edge separation]\label{sep}
+For every $u\in\B\setminus\{\pm\one\}$ there is an apex edge $a$ such that $\partial[f_u]_b/\partial x_a(\one)\ne0$ for every base edge $b$.
+\end{lemma}
+\begin{proof}
+Permutations of the base vertices fix $\one$ and the apex, and they permute $\B$ and the apex edges compatibly; reversing the overall sign multiplies the derivative by $-1$. Up to these operations every $u\ne\pm\one$ has the form $u=\alpha p$ with $p$ one of the five patterns in Table~\ref{tab}. In the first four rows $p_e=3$ on the marked edges and $p_e=1$ elsewhere, with $\alpha=\pm1$. In the last row $p_e=1$ on the marked Hamiltonian cycle and $-1$ on the complementary one, with $\alpha^2=-3/5$. The orbit sizes, signs included, are $12,8,6,24,12$; together with $\pm\one$ they account for all 64 points. For the cycle row, removing the apex from a Hamiltonian cycle leaves a Hamiltonian path on the labelled base, and base permutations act transitively on these 12 paths.
+
+For each representative we differentiate with respect to the apex edge $a=14$ at $x=\one$. Put $M(x)=DH(x)/2$. Its entry in row $t$ and column $e$ is zero if $e\not\subset t$ and equals $\sum_{h\subset t}x_h-2x_e$ if $e\subset t$, the sum being over the three edges of $t$. Since $DH$ is linear in $x$, $DH(\alpha p)=\alpha DH(p)$, and \eqref{derivative} shows that $w=\alpha\,Df_u(\one)\mathbf e_{14}$ solves
+\begin{equation}
+ M(p)\,w=M(\one)\,\mathbf e_{14}. \label{system}
+\end{equation}
+The solutions, computed in exact rational arithmetic and verified in all ten equations (Section~\ref{sec:comp}), have the base coordinates listed in Table~\ref{tab}. All are nonzero. A base permutation $\pi$ carries the statement for $(p,14)$ to the statement for $(\pi p,\pi(1)4)$, and the factor $1/\alpha$ is nonzero, so the lemma holds for every $u\ne\pm\one$.
+\end{proof}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llrl}
+\toprule
+Branch type & Marked edges of $p$ & Count & $w$ on $01,02,03,12,13,23$\\
+\midrule
+One base & $01$ & 12 & $(6,1,1,1,1,-2)/9$\\
+One apex & $04$ & 8 & $(-2,1,1,1,1,-2)/9$\\
+Two base & $01,23$ & 6 & $(6,1,1,1,1,6)/9$\\
+Mixed & $01,24$ & 24 & $(3,2,-1,-1,2,-1)/9$\\
+Cycle & $01,12,23,34,04$ & 12 & $(-2,-3,-3,-7,-3,-2)/25$\\
+\bottomrule
+\end{tabular}
+\caption{First-order response of an alternative branch $f_u$, $u=\alpha p$, on the six base edges when the true squared length of the apex edge $14$ is varied. The normalisation $w=\alpha\,Df_u(\one)\mathbf e_{14}$ removes the overall sign or imaginary factor of the branch.}\label{tab}
+\end{table}
+
+\paragraph{A worked example.} Let two four-simplices share the base tetrahedron $0123$, and let both have the regular true data $\one$. The alternative branch $u$ of the left simplex with squared length $3$ on $04$ and $1$ elsewhere has the same areas and agrees with the true right simplex on the whole common tetrahedron. Now change the true squared length of the left edge $14$ to $1+\varepsilon$, leaving the right simplex unchanged. By the second row of Table~\ref{tab}, the alternative left solution has $x_{01}=1-2\varepsilon/9+O(\varepsilon^2)$, while the true value of the shared edge $01$ stays $1$. The coincidence therefore disappears at first order.
+
+\section{Proof of the main theorem}\label{sec:proof}
+This section first proves the pair statement for two maximal simplices sharing an edge, then upgrades it from a neighbourhood to a Zariski open set, and finally assembles the count for the whole complex and transfers it to generic points of the image.
+
+\paragraph{Local solutions of a higher-dimensional simplex.} If $\sigma$ is a simplex of dimension $n\ge5$, Gaifullin's Theorem~2.1 gives generic degree two for its area map. Since $x_\sigma$ and $-x_\sigma$ are distinct preimages whenever $x_\sigma\ne0$, there is a dense Zariski open set $U_\sigma$ of its edge space on which the fibre through $x_\sigma$ is exactly $\{x_\sigma,-x_\sigma\}$ and every coordinate is nonzero.
+
+\paragraph{The pair statement.} Let $L\ne R$ be maximal simplices sharing an edge $e$, and let $X_{LR}$ be the affine space with one coordinate for each edge of $L\cup R$. Since neither simplex is a face of the other, $L$ has a vertex outside $R$; take it as the apex of $L$ when $L$ is a four-simplex. Every edge of $R$, in particular $e$, then avoids the apex of $L$, and varying an apex edge of $L$ leaves $x_R$ fixed. Likewise $R$ has a vertex outside $L$.
+
+If both simplices have dimension at least five, then on the dense Zariski open set where $x_L\in U_L$, $x_R\in U_R$ and $x_e\neq0$, the local solutions are $\pm x_L$ and $\pm x_R$, and agreement on $e$ forces equal signs. Suppose now that at least one simplex is a four-simplex. For each simplex define its list of local germs at the all-ones point $\one$ of $X_{LR}$: the 64 germs $f_u(x_L)$ if $L$ is a four-simplex, and the two germs $\pm x_L$ otherwise; similarly for $R$. For a germ $\phi_L$ from the first list and $\phi_R$ from the second, put
+\[
+ d(x)=[\phi_L(x_L)]_e-[\phi_R(x_R)]_e .
+\]
+If $\phi_L=f_u$ with $u\ne\pm\one$, Lemma~\ref{sep} gives an apex edge $a$ of $L$ with $\partial d/\partial x_a(\one)\ne0$, because $x_R$ does not depend on $x_a$; so $d$ is a nonzero germ. If $\phi_L=\pm x_L$ and $\phi_R=f_r$ with $r\ne\pm\one$, the same argument applies with the roles exchanged. In the remaining cases $d=\pm2x_e$ when the signs differ and $d\equiv0$ when they agree. The zero set of a nonzero holomorphic function on a connected open set has empty interior, and only finitely many germs occur. Hence there is a nonempty open set $W\subset X_{LR}$ near $\one$ (not necessarily containing $\one$) on which: the four-simplex fibres are given by the 64 branches (Section~\ref{sec:single}); any simplex of dimension at least five has $x_\sigma\in U_\sigma$ (a dense open condition); $x_e\ne0$; and every germ pair except the two equal-sign pairs disagrees on $e$. On $W$ the pair statement holds, because the listed germs are \emph{all} the local solutions.
+
+\paragraph{From a neighbourhood to a Zariski open set.} Consider the set of triples $(x,y_L,y_R)$ with $x\in X_{LR}$, $H(y_L)=H(x_L)$, $H(y_R)=H(x_R)$ and $(y_L)_e=(y_R)_e$, and remove the two closed sets where $(y_L,y_R)=(x_L,x_R)$ and where $(y_L,y_R)=(-x_L,-x_R)$. The result is constructible, so its projection $P\subset X_{LR}$ is constructible by Chevalley's theorem, and $P$ misses $W$. If $P$ were Zariski dense it would contain a dense Zariski open set, which is dense in the complex topology and would meet $W$. Hence the Zariski closure of $P$ is a proper closed subset, and its complement is a nonempty Zariski open set on which the pair statement holds. Intersecting over the finitely many shared edges $e$ of $L$ and $R$ makes the statement simultaneous for all of them.
+
+\paragraph{The whole complex.} Each coordinate projection $\C^E\to X_{LR}$ is surjective, so the preimage of a nonempty Zariski open set is nonempty and Zariski open. Let $U\subset\C^E$ be the intersection of these preimages over all adjacent pairs $L,R$ of $G_K$, together with the conditions $x_e\neq0$ for all $e$, $x_\sigma\in U_\sigma$ for every maximal simplex of dimension at least five, and, for every four-simplex, that $H(x_\sigma)$ lies in a fixed nonempty Zariski open set of area values over which $H$ has 64 distinct preimages. As a finite intersection of nonempty Zariski open subsets of the irreducible space $\C^E$, $U$ is nonempty and dense. Take $x\in U$ and any $y$ with $H_K(y)=H_K(x)$. For adjacent $L,R$ the restrictions $y_L,y_R$ agree on a shared edge, so $(y_L,y_R)=\epsilon_{LR}(x_L,x_R)$ with $\epsilon_{LR}=\pm1$. Since all coordinates of $x$ are nonzero, the sign $\epsilon_\sigma$ with $y_\sigma=\epsilon_\sigma x_\sigma$ is well defined for every simplex in a component with at least two vertices of $G_K$, and it is constant along edges of $G_K$, hence on the component. Conversely every choice of one sign per such component, and of one of the 64 local solutions on each isolated four-simplex, gives a point of the fibre, because components share no edges and no triangles. (An isolated simplex of dimension at least five contributes the factor two and is counted in $c$.) The fibre through every $x\in U$ therefore has exactly $64^{s}2^{c}$ points.
+
+\paragraph{Transfer to area space.} The fibres over $U$ are finite, so $H_K$ is generically finite and $\dim Y_K=|E|$. The complement $Z=\C^E\setminus U$ has dimension less than $|E|$, and so does the Zariski closure $\overline{H_K(Z)}$. Let $y$ lie in the image of $H_K$ but outside $\overline{H_K(Z)}$. Then every preimage of $y$ lies in $U$, so the fibre has $64^{s}2^{c}$ points. The image of $H_K$ contains a dense Zariski open subset of $Y_K$ (Chevalley), and removing $\overline{H_K(Z)}$ from it leaves a nonempty Zariski open subset of generic compatible data. The same argument applied to $L\cup R$ alone gives the pair statement for generic compatible data of the pair; since the projection $\C^E\to X_{LR}$ is surjective, it also holds for generic compatible data of $K$. This completes the proof of Theorem~\ref{global}.\qed
+
+\begin{remark}\label{rem:indep}
+The pair statement has a second, computational proof that bypasses the orbit analysis of Lemma~\ref{sep}. The supplementary script \texttt{independent\_derivative\_check.py} evaluates all $64\times64$ germ pairs for two four-simplices sharing two, three or four vertices along one explicit global deformation and finds that only the two equal-sign pairs agree on the shared edge to first order. A nonzero directional derivative already makes the mismatch a nonzero germ, so this computation, combined with the symmetry of $\one$ under relabelling, gives the nonzero-germ step for every shared edge.
+\end{remark}
+
+\section{Higher dimensions}\label{sec:higher}
+This section explains why dimension four is the only case in which a single simplex is ambiguous beyond sign, and shows that the four-dimensional pair theorem gives a second proof of Gaifullin's degree-two theorem in higher dimensions.
+
+Theorem~\ref{global} already covers complexes with simplices of any dimension at least four. In dimension at least five each simplex alone has degree two, so the only additional content there is the propagation of one sign along shared edges. In dimension three the four triangle areas of a tetrahedron cannot determine its six edges, and an isolated tetrahedron has positive-dimensional fibres; this is why the hypothesis requires every maximal simplex to have dimension at least four.
+
+\begin{remark}[A sparse form of Gaifullin's degree-two theorem]\label{gaif5}
+Theorem~\ref{global} for four-simplices uses only Gaifullin's results in dimension four, and it implies his degree-two theorem in dimension five. A five-simplex on vertices $0,\dots,5$ contains the two four-simplices $01234$ and $01235$, which share the tetrahedron $0123$. Their 16 triangle areas already determine their 14 edges up to a common sign. The remaining edge $45$ then follows linearly: for $i\in\{0,1,2,3\}$ the triangle $45i$ gives $H_{45i}+(x_{4i}-x_{5i})^2=-x_{45}^2+2(x_{4i}+x_{5i})x_{45}$, and subtracting two of these equations determines $x_{45}$ whenever $x_{4i}+x_{5i}\ne x_{4j}+x_{5j}$, which holds generically. Restricting a generic point of the five-simplex to the pair gives a generic point of the pair, because the coordinate projection is surjective. For dimension $n\ge6$ every edge lies in a five-face and the five-faces are connected through shared edges, so the degree-two statement propagates. In dimension five this shows that 18 of the 20 triangle areas (the 16 of the pair and two of the four triangles $45i$) already determine all squared edge lengths up to sign. Seventeen do not suffice in this way: the 16 areas of the pair do not involve $x_{45}$ at all, and a single further equation for $45i$ is quadratic in $x_{45}$, with second root $2(x_{4i}+x_{5i})-x_{45}$.
+\end{remark}
+
+\section{Reconstruction of the metric}\label{sec:recon}
+This section turns the theorem into an algebraic procedure for recovering the edge lengths from the areas.
+
+Gaifullin's Theorems~1.2 and~2.1 show that a chosen squared edge length $x_e$ of a four-simplex $\sigma$ generates the field extension of the edge function field over the area function field, and that this extension has degree 64. Let $P_{\sigma,e}(T)$ be the monic minimal polynomial of $x_e$ over the field of rational functions in the ten areas of $\sigma$. It is even, by the sign symmetry, and away from its poles and discriminant its 64 simple roots are the 64 possible values of that edge. In principle it can be formed by eliminating the other nine edges from \eqref{heron}.
+
+\begin{corollary}\label{gcd}
+Let $L$ and $R$ be four-simplices sharing the edge $e$, and let $F_{LR}$ be the function field of the compatible area variety of $L\cup R$. Then
+\[
+ \gcd\bigl(P_{L,e}(T),P_{R,e}(T)\bigr)=T^2-x_e^2\quad\text{in }F_{LR}[T].
+\]
+For every component of $G_K$ other than an isolated four-simplex, the area function field equals the subfield of the edge function field fixed by the simultaneous sign change.
+\end{corollary}
+\begin{proof}
+Both polynomials are monic with coefficients in $F_{LR}$; let $D$ be their monic greatest common divisor in $F_{LR}[T]$ and write $P_{L,e}=DA$, $P_{R,e}=DB$. Both $x_e$ and $-x_e$ are common roots in an algebraic closure, and they are distinct, so $\deg D\ge2$. Now specialise at a generic point of the compatible area variety, away from the poles of the coefficients of $D$, $A$, $B$ and away from the discriminants. The specialised $D$ is monic of the same degree and divides both specialised polynomials, which are squarefree; by Theorem~\ref{global} they have exactly two common roots there. Hence $\deg D\le2$, so $D=T^2-x_e^2$ and in particular $x_e^2\in F_{LR}$. For the second statement, the area field of a component lies in the field fixed by the sign involution, which has index two in the edge field. In characteristic zero the degree of a generically finite dominant map equals the degree of the field extension, and both are defined over $\Q$; Theorem~\ref{global} makes this degree two, so the two fields coincide.
+\end{proof}
+
+Choosing a square root of $x_e^2$ fixes $x_e$, and since $x_e$ generates the local extension, every other squared edge length of each simplex containing $e$ is then a rational function of $x_e$ and the local areas. Propagating along a spanning tree of $G_K$ reconstructs a whole component. Equivalently, one may solve the local systems separately and match the solution lists on one designated edge per adjacent pair, as in the algorithm of Asante and Brysiewicz \cite{AB}. Theorem~\ref{global} guarantees that on generic compatible data this matching leaves exactly one pair $\{x,-x\}$, and that one shared edge per adjacent pair suffices; at a generic compatible point the $64\times64$ comparison has exactly two agreements. (Regularity of the local inverse branches alone is not enough: at the regular equi-area point 1,072 pairs agree on a designated edge.) The number of local comparisons grows linearly with the number of adjacent pairs in the tree; this operation count is not a bit-complexity or floating-point guarantee.
+
+For arbitrary input areas one must still check that the reconstructed assignment satisfies every triangle equation and agrees on \emph{all} identified edges, because the corollary assumes compatibility. For example, two four-simplices sharing a tetrahedron have a 14-dimensional compatible image inside a 16-dimensional area space, yet one shared edge already distinguishes the branches on that image.
+
+\section{The four-to-two Pachner move}\label{sec:pachner}
+This section applies the theorem to a standard local change of triangulation and gives an explicit formula for the interior edge.
+
+The four-to-two Pachner move replaces four four-simplices around an interior edge by two four-simplices sharing a tetrahedron, with the same triangulated boundary; it is used to compare area and length Regge calculus \cite[Sec.~IV.B]{ADH}. Label the six vertices $0,\dots,5$ with interior edge $01$ on the four-simplex side; on the two-simplex side the shared tetrahedron is $2345$. All 16 triangles and 14 edges of the two-simplex side lie on the boundary. Asante, Dittrich and Haggard observe that these 16 boundary areas admit two non-metric directions; in our language the compatible image is the 14-dimensional variety $Y_K$. By Theorem~\ref{global}, generic compatible boundary areas determine all 14 boundary squared lengths up to a common sign.
+
+Fix the boundary sign, put $a_i=x_{0i}$, $b_i=x_{1i}$, $S_i=a_i+b_i$, and let $q=x_{01}$ be the interior squared length of the four-simplex filling. Its four interior triangles $01i$ ($i=2,3,4,5$) have
+\begin{equation}
+ h_i+(a_i-b_i)^2=-q^2+2S_iq,\qquad h_i=H_{01i}. \label{pachner}
+\end{equation}
+For generic boundaries the $S_i$ are not all equal. The vector of shifted interior areas lies on a parabola in the plane spanned by $(1,1,1,1)$ and $(S_2,S_3,S_4,S_5)$. For any $i,j$ with $S_i\ne S_j$, subtracting two equations gives
+\[
+ q=\frac{h_i-h_j+(a_i-b_i)^2-(a_j-b_j)^2}{2(S_i-S_j)} .
+\]
+Substituting $q$ back into \eqref{pachner} checks compatibility and predicts the other two interior areas: two linear conditions place the shifted vector in the plane and one quadratic condition cuts out the parabola. A single interior area leaves two algebraic possibilities for $q$. These statements concern metric configurations only, before any action is chosen or any interior label is summed; real signature inequalities can restrict $q$ further.
+
+The background used in \cite[Sec.~IV.B]{ADH} has all boundary squared lengths equal to one, so its two-simplex side is a pair of regular four-simplices sharing a tetrahedron. This is the equi-area configuration, where Asante and Brysiewicz found 176 matched solutions \cite{AB}. It lies in the exceptional set, and Theorem~\ref{global} applies only to its generic compatible perturbations.
+
+\section{Stability and exceptional data}\label{sec:exc}
+This section quantifies how robust branch matching is near a generic point, identifies where it degenerates, and gives a real example showing that the genericity hypothesis cannot be removed.
+
+\paragraph{A pointwise tolerance.} Fix generic compatible data on a pair $L,R$ of four-simplices and regular inverse neighbourhoods for the local branches. Let $\delta_e>0$ be the smallest absolute difference on the designated edge $e$ among the finitely many false branch pairs (positive by Theorem~\ref{global}). On smaller convex neighbourhoods let $\Lambda$ bound the operator norms of the derivatives of all inverse branches with respect to the areas. If each local area vector changes in norm by at most $\eta$, the two true equal-sign matches have residual at most $2\Lambda\eta$ and every false match has residual at least $\delta_e-2\Lambda\eta$. Hence $4\Lambda\eta<\delta_e$ suffices for smallest-residual matching to select the true pair up to sign. The estimate is local: the perturbed data must stay inside the chosen inverse neighbourhoods. It allows perturbations off the compatible image, in which case the procedure selects the continuations of the true branches rather than an exactly compatible metric.
+
+\paragraph{Where matching degenerates.} The constants in this estimate are not uniform. The bound $\Lambda$ blows up wherever some local branch ramifies, that is, near the branch locus of $H$ in area space. At the true assignment this happens where $\det DH(x_\sigma)=0$; there the true branch merges with a false one, so $\delta_e$ tends to zero as well. The gap $\delta_e$ also tends to zero near the equi-area locus and near other symmetric strata. The ramification locus is a real hypersurface that passes through the Euclidean sector: in Tuckey's one-edge example with squared lengths $(1,\dots,1,q)$ one finds $\det DH=49152\,q^2(q-2)$ (edges and triangles in lexicographic order); the column of $DH$ for the edge $q$ vanishes at $q=2$, a nondegenerate right-angle configuration. Matching is therefore ill-conditioned near such ordinary geometries as well as near exotic complex ones. Small gaps also arise for a different reason. In the homotopy check of Section~\ref{sec:comp} the smallest false-pair gap on a shared edge was between $2\times10^{-3}$ and $3\times10^{-2}$ for random complex data, but between $5\times10^{-6}$ and $4\times10^{-4}$ for real data near the regular simplex (independent relative perturbations of standard deviation $0.15$). These small real gaps are near-coincidences of two branch values on a shared edge; depending on the case they involve two false branches or a false branch and the true one, and they are not close to the ramification wall. Two effects plausibly contribute: the real test data were drawn closer to the equi-area point, where many branch values coincide, and for real data a coincidence of two real branch values is a codimension-one condition, whereas for generic complex data it has real codimension two. The experiment does not isolate a single cause.
+
+\paragraph{An exceptional pair with two Euclidean metrics.} Glue two four-simplices along the tetrahedron $0123$. Give every edge squared length $1$ except the apex edge $04$ of the first simplex, which has squared length $q$. The three triangles containing $04$ have $H=4q-q^2$, so $q=3/2$ and $q=5/2$ both give $H=15/4$ and leave every other triangle unchanged. Both assignments are nondegenerate and Euclidean. To see this, place the vertices $1,2,3$ at the corners of a unit equilateral triangle, whose circumradius is $1/\sqrt3$. Each of $0$ and $4$ lies at distance one from these three corners, hence at distance $\sqrt{2/3}$ from the circumcentre in the orthogonal two-plane. Their squared distance can take any value strictly between $0$ and $8/3$, and in that range the four-simplex is nondegenerate. The shared tetrahedron is regular in both metrics. This places Tuckey's example \cite{BRW} inside an exactly glued pair. It shows that the exceptional set of Theorem~\ref{global} contains real Euclidean data, so a fixed signature alone cannot replace the genericity hypothesis. The two values $q=3/2$ and $q=5/2$ are mirror images in the ramification wall $q=2$. Exceptional data can be much more degenerate in Lorentzian signature: Zhang constructed continuous families of non-congruent four-simplices in Minkowski space $\R^{3,1}$ with all ten triangle areas fixed \cite{Zhang}. Such single-simplex data have positive-dimensional fibres and lie in the exceptional set; Theorem~\ref{global} says nothing about them.
+
+\section{Interpretation and scope}\label{sec:scope}
+This section says what the theorem means for discrete gravity and what it does not claim.
+
+\paragraph{Interpretation for discrete gravity.} Area Regge calculus admits configurations in which the shapes induced on a common tetrahedron disagree; earlier work identifies these extra non-metric degrees of freedom and analyses their effect on the dynamics \cite{BRW,ADH}. Effective spin foams impose shape matching only weakly and sum over discrete area labels \cite{ESF,AB}. Theorem~\ref{global} describes the exactly matched metric image. On a finite complex with at least two maximal simplices, all connected through shared edges, generic compatible areas that are realised by some Euclidean (or fixed-convention Lorentzian) geometry are realised by exactly one. Compatibility over the complex numbers does not by itself guarantee that a geometry of a prescribed real signature exists. Shapes, four-volumes and dihedral angles then follow from that geometry with the usual orientation and angle conventions. The theorem does not count quantum microstates or evaluate a spin-foam amplitude. Area labels off the metric image, weakly matched configurations and symmetric sectors are left to a dynamical analysis. In particular, quantised labels and the symmetric backgrounds used in practice may lie on the exceptional set: the regular glued pair of Section~\ref{sec:pachner} does. Algebraic genericity alone says nothing about how much weight a discrete ensemble places there.
+
+\paragraph{Scope.} The result covers finite labelled complexes whose maximal simplices have dimension at least four, and it requires the areas of \emph{all} triangles, including interior ones. Reconstructing a bulk geometry from boundary areas alone, self-identified gluings of a simplex, a description of the exceptional set, and uniform stability under refinement are separate problems. The usual Gram inequalities are still needed to extract a real geometric sector. Independent edge variables encompass all piecewise-flat Regge geometries; extra geometric constraints, such as flat embeddability of the whole complex in one four-dimensional space, restrict the parameter space and require a fresh genericity argument.
+
+\section{Computations}\label{sec:comp}
+This section lists the supplementary scripts and what each one checks; none of the proofs above depends on floating-point arithmetic.
+
+\begin{itemize}
+\item \texttt{certificate.py} (Python standard library, exact rationals) lists the 64 equi-area points, checks that they are distinct with $H=(3,\dots,3)$ and that $DH$ is nonsingular at each, verifies the five orbit sizes and that the orbits exhaust $\B$, solves \eqref{system} for each row of Table~\ref{tab} and checks all ten equations and the printed values, recounts the 176 pairs of equi-area points that agree on a whole tetrahedron and the 1,072 that agree on one designated edge, and checks the exceptional pair of Section~\ref{sec:exc} (areas and positive definite Gram matrices).
+\item \texttt{independent\_derivative\_check.py} (SymPy, written independently) builds the Jacobian symbolically and carries out the first-order comparison of Remark~\ref{rem:indep} for all 4,096 pairs and the three overlap sizes; it also checks the identity \eqref{pachner} and the linear elimination used in Remark~\ref{gaif5}.
+\item \texttt{homotopy\_check.py} (NumPy and mpmath) tests the theorem away from the equi-area point. For random complex and random real edge data it tracks the 64 equi-area solutions of each simplex to the target areas, refines the endpoints in 60-digit arithmetic (residuals below $2\times10^{-59}$), checks that they are 64 distinct points, and compares all pairs on each shared edge. There are 20 cases: two four-simplices sharing a vertex, an edge, a triangle or a tetrahedron, for three complex and two real seeds. In all 20 the 64 endpoints of each simplex are distinct, and in each of the 15 cases with a shared edge exactly two pairs agree on every shared edge, namely the true assignment and its negative. This check is numerical, with declared tolerances, and is not part of the proof.
+\end{itemize}
+Every script exits with status zero only if all its checks pass and does not rely on \texttt{assert}.
+
+\paragraph{Use of AI.} This manuscript was prepared with substantial assistance from AI systems, which were used to develop the arguments, write the code and draft the text. The results were checked by the computations described above and by AI-assisted adversarial review; they have not been refereed.
+
+\begin{thebibliography}{10}
+\bibitem{BRW} J. W. Barrett, M. Ro\v cek and R. M. Williams, A note on area variables in Regge calculus, \emph{Classical and Quantum Gravity} 16 (1999) 1373--1376. \url{https://doi.org/10.1088/0264-9381/16/4/025}; arXiv:gr-qc/9710056.
+\bibitem{Gaif} A. A. Gaifullin, Volume of a simplex as a multivalued algebraic function of the areas of its two-faces, in \emph{Topology, Geometry, Integrable Systems, and Mathematical Physics}, American Mathematical Society Translations: Series~2, vol.~234 (2014) 201--221. \url{https://doi.org/10.1090/trans2/234/10}; arXiv:1310.3417. Theorem and lemma numbers in this paper refer to the arXiv version.
+\bibitem{ADH} S. K. Asante, B. Dittrich and H. M. Haggard, The degrees of freedom of area Regge calculus: dynamics, non-metricity, and broken diffeomorphisms, \emph{Classical and Quantum Gravity} 35 (2018) 135009. \url{https://doi.org/10.1088/1361-6382/aac588}; arXiv:1802.09551.
+\bibitem{ESF} S. K. Asante, B. Dittrich and H. M. Haggard, Effective spin foam models for four-dimensional quantum gravity, \emph{Physical Review Letters} 125 (2020) 231301. \url{https://doi.org/10.1103/PhysRevLett.125.231301}; arXiv:2004.07013.
+\bibitem{AB} S. K. Asante and T. Brysiewicz, Solving the area-length systems in discrete gravity using homotopy continuation, \emph{Classical and Quantum Gravity} 41 (2024) 185006. \url{https://doi.org/10.1088/1361-6382/ad6dcc}; arXiv:2402.17080.
+\bibitem{ABH} S. K. Asante, T. Brysiewicz and M. Hatzel, The algebraic matroid of the Heron variety, \emph{Acta Universitatis Sapientiae, Mathematica} 17 (2025) 6. \url{https://doi.org/10.1007/s44426-025-00006-y}; arXiv:2401.06286.
+\bibitem{Zhang} L. Zhang, Simplices with fixed volumes of codimension 2 faces in a continuous deformation, preprint, arXiv:2307.15817v3 (2025).
+\bibitem{GHT} S. J. Gortler, A. D. Healy and D. P. Thurston, Characterizing generic global rigidity, \emph{American Journal of Mathematics} 132 (2010) 897--939. \url{https://doi.org/10.1353/ajm.0.0132}; arXiv:0710.0926.
+\end{thebibliography}
+\end{document}

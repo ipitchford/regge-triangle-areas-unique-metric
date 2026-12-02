@@ -1,0 +1,13 @@
+ok   64 distinct equi-area branches
+2 shared vertices: 1072 equal edge values at centre; 2 with equal first derivatives.
+ok   2 shared vertices: 1,072 equal values at the centre
+ok   2 shared vertices: only the pairs (+1,+1) and (-1,-1) survive at first order
+3 shared vertices: 1072 equal edge values at centre; 2 with equal first derivatives.
+ok   3 shared vertices: 1,072 equal values at the centre
+ok   3 shared vertices: only the pairs (+1,+1) and (-1,-1) survive at first order
+4 shared vertices: 1072 equal edge values at centre; 2 with equal first derivatives.
+ok   4 shared vertices: 1,072 equal values at the centre
+ok   4 shared vertices: only the pairs (+1,+1) and (-1,-1) survive at first order
+ok   Pachner identity H(q,a,b) + (a-b)^2 = -q^2 + 2(a+b)q
+ok   difference of two quadratics H_45i is linear in x45 with coefficient 2(S_2 - S_3)
+independent_derivative_check: ALL CHECKS PASSED

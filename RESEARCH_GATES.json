@@ -1,0 +1,256 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 2 December 2026 for 0.1.0-candidate from the research bundle, the internal AI-assisted review and revision (2 December 2026), refs.bib, PRIOR_ART.md, REVIEW_SUMMARY.md and the paper (Sections 1 and 9). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "For a finite complex whose maximal simplices have dimension at least four, the labelled triangle-area map has generic degree 64^s 2^c; two maximal simplices sharing one edge leave only the global sign",
+   "unit": "statement",
+   "paperLocation": "Theorem 1, Section 4",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works (Gaifullin AMS Transl. 2014 / arXiv 1310.3417v1; Asante-Brysiewicz CQG 2024 / arXiv 2402.17080; Asante-Dittrich-Haggard CQG 2018 and PRL 2020; Barrett-Rocek-Williams CQG 1999; Asante-Brysiewicz-Hatzel 2025; Gortler-Healy-Thurston 2010; Zhang arXiv 2307.15817v3) and their reference lists",
+     "query": "uniqueness of edge lengths from triangle areas in glued four-simplices; generic degree of the area-length map of a Regge complex; matching local area-length solutions on shared edges"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar citations of Asante-Brysiewicz 2024 and of Gaifullin 2014; arXiv and web search",
+     "query": "area Regge calculus uniqueness glued simplices; area-length system shared edge; citing works found: arXiv 2609.23238, 2602.23505 (monodromy algorithms), 2610.15838 (area-metric gravity); none overlapping"
+    }
+   ],
+   "closestPriorWork": "Gaifullin (64 for one four-simplex; degree 2 in dimension at least five); Asante-Brysiewicz (176 at the regular glued pair; remark on arbitrary data)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the count for generic compatible data of glued complexes was not found in the works read"
+  },
+  {
+   "claim": "Separation lemma: for each alternative equi-area branch a private apex edge moves the branch on every shared base edge at first order",
+   "unit": "statement",
+   "paperLocation": "Lemma 2, Table 2, Section 3",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works (Gaifullin AMS Transl. 2014 / arXiv 1310.3417v1; Asante-Brysiewicz CQG 2024 / arXiv 2402.17080; Asante-Dittrich-Haggard CQG 2018 and PRL 2020; Barrett-Rocek-Williams CQG 1999; Asante-Brysiewicz-Hatzel 2025; Gortler-Healy-Thurston 2010; Zhang arXiv 2307.15817v3) and their reference lists",
+     "query": "uniqueness of edge lengths from triangle areas in glued four-simplices; generic degree of the area-length map of a Regge complex; matching local area-length solutions on shared edges"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar citations of Asante-Brysiewicz 2024 and of Gaifullin 2014; arXiv and web search",
+     "query": "area Regge calculus uniqueness glued simplices; area-length system shared edge; citing works found: arXiv 2609.23238, 2602.23505 (monodromy algorithms), 2610.15838 (area-metric gravity); none overlapping"
+    }
+   ],
+   "closestPriorWork": "Gaifullin's equi-area fibre and local branches (Lemmas 2.2, 2.5, 2.6)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "fibre and branches are Gaifullin's; the shared-edge separation was not found in the works read"
+  },
+  {
+   "claim": "Each edge is the root of the quadratic gcd T^2 - x_e^2 of the two local minimal polynomials; the matching algorithm returns one sign pair on generic compatible data",
+   "unit": "statement",
+   "paperLocation": "Corollary 5, Section 6",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works (Gaifullin AMS Transl. 2014 / arXiv 1310.3417v1; Asante-Brysiewicz CQG 2024 / arXiv 2402.17080; Asante-Dittrich-Haggard CQG 2018 and PRL 2020; Barrett-Rocek-Williams CQG 1999; Asante-Brysiewicz-Hatzel 2025; Gortler-Healy-Thurston 2010; Zhang arXiv 2307.15817v3) and their reference lists",
+     "query": "uniqueness of edge lengths from triangle areas in glued four-simplices; generic degree of the area-length map of a Regge complex; matching local area-length solutions on shared edges"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar citations of Asante-Brysiewicz 2024 and of Gaifullin 2014; arXiv and web search",
+     "query": "area Regge calculus uniqueness glued simplices; area-length system shared edge; citing works found: arXiv 2609.23238, 2602.23505 (monodromy algorithms), 2610.15838 (area-metric gravity); none overlapping"
+    }
+   ],
+   "closestPriorWork": "Asante-Brysiewicz matching algorithm",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the algebraic statement was not found in the works read"
+  },
+  {
+   "claim": "In dimension five, 18 of 20 triangle areas fix all squared edge lengths up to sign; 17 do not",
+   "unit": "statement",
+   "paperLocation": "Remark 4, Section 5",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works (Gaifullin AMS Transl. 2014 / arXiv 1310.3417v1; Asante-Brysiewicz CQG 2024 / arXiv 2402.17080; Asante-Dittrich-Haggard CQG 2018 and PRL 2020; Barrett-Rocek-Williams CQG 1999; Asante-Brysiewicz-Hatzel 2025; Gortler-Healy-Thurston 2010; Zhang arXiv 2307.15817v3) and their reference lists",
+     "query": "uniqueness of edge lengths from triangle areas in glued four-simplices; generic degree of the area-length map of a Regge complex; matching local area-length solutions on shared edges"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar citations of Asante-Brysiewicz 2024 and of Gaifullin 2014; arXiv and web search",
+     "query": "area Regge calculus uniqueness glued simplices; area-length system shared edge; citing works found: arXiv 2609.23238, 2602.23505 (monodromy algorithms), 2610.15838 (area-metric gravity); none overlapping"
+    }
+   ],
+   "closestPriorWork": "Gaifullin's degree-two theorem for all 20 areas",
+   "verdict": "partially-known-cited",
+   "verdictNote": "second proof of Gaifullin's theorem; the reduced area count was not found in the works read"
+  },
+  {
+   "claim": "Explicit formula for the four-to-two Pachner move; the symmetric background is exceptional (176 solutions)",
+   "unit": "statement",
+   "paperLocation": "Section 7",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works (Gaifullin AMS Transl. 2014 / arXiv 1310.3417v1; Asante-Brysiewicz CQG 2024 / arXiv 2402.17080; Asante-Dittrich-Haggard CQG 2018 and PRL 2020; Barrett-Rocek-Williams CQG 1999; Asante-Brysiewicz-Hatzel 2025; Gortler-Healy-Thurston 2010; Zhang arXiv 2307.15817v3) and their reference lists",
+     "query": "uniqueness of edge lengths from triangle areas in glued four-simplices; generic degree of the area-length map of a Regge complex; matching local area-length solutions on shared edges"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar citations of Asante-Brysiewicz 2024 and of Gaifullin 2014; arXiv and web search",
+     "query": "area Regge calculus uniqueness glued simplices; area-length system shared edge; citing works found: arXiv 2609.23238, 2602.23505 (monodromy algorithms), 2610.15838 (area-metric gravity); none overlapping"
+    }
+   ],
+   "closestPriorWork": "Asante-Dittrich-Haggard Section IV.B; Asante-Brysiewicz (176)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "background and 176 credited; the formula was not found in the works read"
+  },
+  {
+   "claim": "An exactly glued pair of Euclidean four-simplices with two metrics (q = 3/2 and 5/2)",
+   "unit": "statement",
+   "paperLocation": "Section 8",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works (Gaifullin AMS Transl. 2014 / arXiv 1310.3417v1; Asante-Brysiewicz CQG 2024 / arXiv 2402.17080; Asante-Dittrich-Haggard CQG 2018 and PRL 2020; Barrett-Rocek-Williams CQG 1999; Asante-Brysiewicz-Hatzel 2025; Gortler-Healy-Thurston 2010; Zhang arXiv 2307.15817v3) and their reference lists",
+     "query": "uniqueness of edge lengths from triangle areas in glued four-simplices; generic degree of the area-length map of a Regge complex; matching local area-length solutions on shared edges"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar citations of Asante-Brysiewicz 2024 and of Gaifullin 2014; arXiv and web search",
+     "query": "area Regge calculus uniqueness glued simplices; area-length system shared edge; citing works found: arXiv 2609.23238, 2602.23505 (monodromy algorithms), 2610.15838 (area-metric gravity); none overlapping"
+    }
+   ],
+   "closestPriorWork": "Tuckey's one-simplex example (Barrett-Rocek-Williams); Zhang's Lorentzian flexible simplices",
+   "verdict": "partially-known-cited",
+   "verdictNote": "Tuckey-type ambiguity credited; the glued exact pair was not found in the works read"
+  },
+  {
+   "claim": "Method: first-order separation through one shared edge at Gaifullin's equi-area fibre, computed exactly per branch type, then transferred to a Zariski open set by a Chevalley-type argument",
+   "unit": "method",
+   "paperLocation": "Sections 3-4",
+   "searches": [
+    {
+     "date": "2026-12-02",
+     "corpus": "the cited works (Gaifullin AMS Transl. 2014 / arXiv 1310.3417v1; Asante-Brysiewicz CQG 2024 / arXiv 2402.17080; Asante-Dittrich-Haggard CQG 2018 and PRL 2020; Barrett-Rocek-Williams CQG 1999; Asante-Brysiewicz-Hatzel 2025; Gortler-Healy-Thurston 2010; Zhang arXiv 2307.15817v3) and their reference lists",
+     "query": "uniqueness of edge lengths from triangle areas in glued four-simplices; generic degree of the area-length map of a Regge complex; matching local area-length solutions on shared edges"
+    },
+    {
+     "date": "2026-12-02",
+     "corpus": "Semantic Scholar citations of Asante-Brysiewicz 2024 and of Gaifullin 2014; arXiv and web search",
+     "query": "area Regge calculus uniqueness glued simplices; area-length system shared edge; citing works found: arXiv 2609.23238, 2602.23505 (monodromy algorithms), 2610.15838 (area-metric gravity); none overlapping"
+    }
+   ],
+   "closestPriorWork": "Gaifullin's local-branch method; generic global rigidity of frameworks (Gortler-Healy-Thurston) as an analogy",
+   "verdict": "partially-known-cited",
+   "verdictNote": "local-branch method credited to Gaifullin; its use for shared-edge separation was not found in the works read"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Gaifullin, A. A., Volume of a simplex as a multivalued algebraic function of the areas of its two-faces, AMS Transl. Ser. 2 vol. 234 (2014) 201-221",
+   "usedFor": "64 solutions, degree two for n >= 5, equi-area fibre, Lemmas 2.2, 2.5, 2.6, Theorems 1.2 and 2.1",
+   "readWhat": "arXiv:1310.3417v1, Sections 1-2 (Sections 3-9 on integrality skimmed, not used)",
+   "evidenceLocator": "https://doi.org/10.1090/trans2/234/10",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Asante, S. K. and Brysiewicz, T., Solving the area-length systems in discrete gravity using homotopy continuation, Class. Quantum Grav. 41 (2024) 185006",
+   "usedFor": "matching algorithm, 176, numerical monodromy, Remark 11",
+   "readWhat": "arXiv:2402.17080, read in full",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/ad6dcc",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Asante, S. K., Dittrich, B. and Haggard, H. M., The degrees of freedom of area Regge calculus, Class. Quantum Grav. 35 (2018) 135009",
+   "usedFor": "non-metricity; four-to-two move background (Section IV.B)",
+   "readWhat": "arXiv:1802.09551, read in full",
+   "evidenceLocator": "https://doi.org/10.1088/1361-6382/aac588",
+   "date": "2026-12-02"
+  },
+  {
+   "citation": "Barrett, J. W., Rocek, M. and Williams, R. M., A note on area variables in Regge calculus, Class. Quantum Grav. 16 (1999) 1373-1376",
+   "usedFor": "Tuckey's example; tetrahedron-sharing mismatch example",
+   "readWhat": "arXiv:gr-qc/9710056, read in full",
+   "evidenceLocator": "https://doi.org/10.1088/0264-9381/16/4/025",
+   "date": "2026-12-02"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Generic data only; the exceptional set contains symmetric and quantised configurations",
+   "closingQuestion": "Which quantised (spin-label) configurations are exceptional?",
+   "triedOrSearched": "symmetric Pachner background shown exceptional; exact Euclidean pair given",
+   "estimatedCost": "a separate project",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "a search over exactly compatible quantised data is a separate project",
+   "whyNotClosedNow": "a search over exactly compatible quantised data is a separate project"
+  },
+  {
+   "limitation": "Matching ill-conditioned near the ramification locus",
+   "closingQuestion": "Is there a uniform stability bound away from it?",
+   "triedOrSearched": "local tolerance estimate and the wall det DH = 49152 q^2 (q-2) given",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "uniform bounds need a separate analysis",
+   "whyNotClosedNow": "uniform bounds need a separate analysis"
+  },
+  {
+   "limitation": "All triangle areas, interior ones included, are needed",
+   "closingQuestion": "Do boundary areas alone determine a bulk geometry?",
+   "triedOrSearched": "stated as open in Section 9",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "outside the scope of this version",
+   "whyNotClosedNow": "outside the scope of this version"
+  },
+  {
+   "limitation": "Edge-connectivity omitted in the first statement",
+   "closingQuestion": "Does a vertex-joined pair behave differently?",
+   "triedOrSearched": "statement restricted to G_K; a vertex-joined pair has 64^2",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Original scripts used assert",
+   "closingQuestion": "Do the checks survive python -O?",
+   "triedOrSearched": "explicit checks; negative control exits 1 under -O",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature check limited to the cited works and citing works found",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "cited works read at the statements used; citing works of the two closest papers checked",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only relative to the works read",
+   "whyNotClosedNow": "priority claimed only relative to the works read"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review and the lead",
+  "date": "2026-12-02",
+  "proposals": [
+   "complexes with maximal simplices of any dimension at least four",
+   "generic-point numerical check",
+   "reduced area count in dimension five",
+   "quantised-data test and structure of the exceptional set",
+   "partial-data matroid bases of the pair"
+  ],
+  "actions": [
+   "done: Theorem 1 as stated",
+   "done: homotopy_check.py",
+   "done: Remark 4",
+   "not attempted: open (separate project)",
+   "not attempted: out of scope"
+  ]
+ }
+}

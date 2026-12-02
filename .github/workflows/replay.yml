@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  replay:
+    name: Manifest; all three runs under python -O in a fresh copy; output comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Install pinned requirements
+        run: python3 -m pip install -r requirements.txt
+      - name: Run in a fresh copy and compare with the shipped outputs
+        run: |
+          set -e
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/results"; cp -R code requirements.txt "$D/"; cd "$D"
+          python3 -I -c 'import sys, numpy, mpmath, sympy; print("interpreter", sys.version, "numpy", numpy.__version__, "mpmath", mpmath.__version__, "sympy", sympy.__version__)'
+          python3 -I -B -O code/certificate.py > results/certificate.txt
+          python3 -I -B -O code/independent_derivative_check.py > results/independent_derivative_check.txt
+          python3 -I -B -O code/homotopy_check.py --output results/homotopy.json > results/homotopy_check.txt
+          # Exact outputs (certificate.txt, independent_derivative_check.txt) must be byte-identical. In the homotopy
+          # outputs the environment fields ("python", "numpy", "mpmath") are ignored, every "max_residual" must be
+          # below 1e-40, "min_separation_left/right" and "min_false_gap" are compared with relative tolerance 1e-3,
+          # and everything else (all match counts) exactly. interpreter.txt is not compared.
+          python3 -I -B -O "$GITHUB_WORKSPACE/tools/compare_outputs.py" "$GITHUB_WORKSPACE/results" results
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"
+  negative-controls:
+    name: Negative controls (comparator and certificate script)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comparator rejects changed outputs; certificate.py rejects a wrong expected count under python -O
+        run: python3 -I -B -O tools/negative_controls.py . "$RUNNER_TEMP/negctl"

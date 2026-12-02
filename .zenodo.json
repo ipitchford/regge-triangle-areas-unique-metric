@@ -1,0 +1,78 @@
+{
+ "title": "When triangle areas determine the metric of a four-dimensional Regge complex",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Regge calculus describes a four-dimensional geometry by a triangulation into flat four-simplices whose shape is fixed by the squared edge lengths. Area-based approaches to quantum gravity (spin foams, area Regge calculus) use the triangle areas instead. For a single four-simplex the ten areas do not fix the ten edge lengths: Gaifullin showed that generically there are 64 complex solutions, and Tuckey's example (reported by Barrett, Ro&#269;ek and Williams) gives two Euclidean four-simplices with the same areas. Asante and Brysiewicz computed the 64 solutions numerically and proposed matching neighbouring simplices on shared edges; for two regular simplices glued along a tetrahedron they found 176 matched solutions.</p><p><strong>Results.</strong> For a finite simplicial complex whose maximal simplices all have dimension at least four, join two maximal simplices when they share an edge. If this graph has s components consisting of a single four-simplex and c other components, the labelled triangle-area map has generic degree 64<sup>s</sup>2<sup>c</sup>. On every other component the only alternative to the true edge assignment x is its global negative &minus;x, and comparison on a single shared edge already excludes all other local choices. Hence, on a complex whose maximal simplices (at least two) are connected through shared edges, generic compatible area data that come from a Euclidean edge assignment (or a Lorentzian one, with a fixed sign convention) determine it uniquely. Further results: each edge is recovered as the root of a quadratic greatest common divisor; an explicit formula for the four-to-two Pachner move; a pointwise matching tolerance; Gaifullin's degree-two theorem in dimensions five and higher re-derived, needing only 18 of the 20 areas in dimension five; and an exactly glued pair of Euclidean simplices with two metrics, showing that the genericity hypothesis cannot be dropped.</p><p><strong>Limits.</strong> &ldquo;Generic&rdquo; excludes a measure-zero set that contains physically used configurations: the symmetric background of the four-to-two Pachner move is exceptional (176 solutions), and Zhang found Lorentzian simplices that flex continuously with all areas fixed. Matching is ill-conditioned near right-angle configurations. Neutral (2,2) signature is not fixed by a sign convention. All triangle areas, interior ones included, are needed. The result concerns classical metric configurations; it does not evaluate spin-foam amplitudes or count quantum states.</p><p><strong>Contents.</strong> The paper (LaTeX source and PDF); three Python scripts with their recorded outputs (exact rational certificate of the equi-area fibre and Table 2; an independent SymPy check of the first-order separation; a numerical parameter-homotopy check at 20 random cases with declared tolerances); an output comparator; the bibliography; a machine-readable index; a prior-art note; a research-gate record; a review summary; a replay receipt and SHA-256 sums.</p><p><strong>Assurance.</strong> Written proofs, exact certificates and a numerical homotopy check. Internal AI-assisted review only: a combined Claude review panel, an AI-assisted adversarial review and proof audit by Codex (gpt-6-astra), a clean replay, one revision round, and a re-review with proof audit of all new and rewritten proofs. This is not peer review, independent reproduction or formal verification. Creator: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-02",
+ "keywords": [
+  "Regge calculus",
+  "area Regge calculus",
+  "spin foams",
+  "discrete quantum gravity",
+  "triangle areas",
+  "area-length system",
+  "generic global rigidity",
+  "homotopy continuation"
+ ],
+ "notes": "Code (*.py and the CI workflow) is MIT; prose, manuscript, data, results and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/regge-triangle-areas-unique-metric/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/regge-triangle-areas-unique-metric/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1088/0264-9381/16/4/025",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1090/trans2/234/10",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/aac588",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1103/PhysRevLett.125.231301",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1088/1361-6382/ad6dcc",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s44426-025-00006-y",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1353/ajm.0.0132",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:2307.15817",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}

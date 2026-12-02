@@ -1,0 +1,22 @@
+Environment for regge-triangle-areas-unique-metric 0.1.0-candidate
+
+code/certificate.py: Python 3.10 or later, standard library only; all arithmetic exact (fractions.Fraction).
+code/independent_derivative_check.py: sympy==1.14.0; exact symbolic arithmetic.
+code/homotopy_check.py: numpy==2.3.5 and mpmath==1.3.0; numerical path tracking in floating point with 60-digit mpmath
+  Newton refinement of every endpoint; fixed random seeds 101, 202, 303 (complex data) and 404, 505 (real data).
+Pins are in requirements.txt. Run time about 2.5 minutes on one core (the homotopy check takes about 2 minutes). Run with
+-I -B -O; the scripts use no assert statements and exit non-zero on any failed check.
+
+Recorded outputs (results/, see results/interpreter.txt): CPython 3.12.11, numpy 2.3.5, mpmath 1.3.0, sympy 1.14.0,
+macOS arm64.
+Release replay (2 December 2026, macOS, Apple silicon): CPython 3.12.11, selected with
+`uv run --no-project --python /opt/homebrew/bin/python3.12 --with numpy==2.3.5 --with mpmath==1.3.0 --with sympy==1.14.0
+python -I -B -O ...`; the interpreter and package versions were printed by the same selection in the same run directory.
+Continuous integration: GitHub Actions ubuntu-latest, actions/setup-python 3.12, pip install -r requirements.txt.
+
+Comparison policy (tools/compare_outputs.py): certificate.txt and independent_derivative_check.txt byte-identical.
+homotopy.json and homotopy_check.txt parsed as JSON; the environment fields "python", "numpy" and "mpmath" removed;
+every "max_residual" must be below 1e-40 (the script's acceptance threshold); "min_separation_left",
+"min_separation_right" and "min_false_gap" compared with relative tolerance 1e-3, because their last digits depend on
+the platform's floating-point path tracking; everything else, including every match count, exact.
+results/interpreter.txt records the recording environment and is not compared.
